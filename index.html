@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công Cụ Định Liều Chính Xác Cho Vancomycin | PK Quần Thể & AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="logo">VancoDose</span>
+        <span class="subtitle">PK/AI</span>
+      </div>
+      <nav class="nav">
+        <a href="#tinh-toan">Tính toán</a>
+      </nav>
+      <button id="themeToggle" class="btn secondary">Chế độ</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Công Cụ Định Liều Chính Xác Cho Vancomycin</h1>
+        <p class="result-text">Trang tối giản chỉ dành cho tính toán minh hoạ.</p>
+      </div>
+    </section>
+
+    <section id="tinh-toan" class="section">
+      <div class="container grid two">
+        <div class="card">
+          <h2>Bản minh hoạ tính liều</h2>
+          <p>Kết quả dưới đây chỉ phục vụ minh hoạ giao diện và quy trình, không sử dụng cho quyết định lâm sàng.</p>
+          <form id="calcForm" class="form">
+            <div class="grid two">
+              <label>Tuổi (năm)
+                <input type="number" id="age" min="1" max="120" required placeholder="ví dụ 65">
+              </label>
+              <label>Cân nặng (kg)
+                <input type="number" id="weight" min="2" max="300" step="0.1" required placeholder="ví dụ 70">
+              </label>
+            </div>
+            <div class="grid two">
+              <label>Giới tính
+                <select id="sex">
+                  <option value="female">Nữ</option>
+                  <option value="male">Nam</option>
+                </select>
+              </label>
+              <label>Creatinine huyết thanh (mg/dL)
+                <input type="number" id="scr" min="0.2" max="15" step="0.01" required placeholder="ví dụ 1.0">
+              </label>
+            </div>
+            <div class="grid two">
+              <label>MIC (mg/L)
+                <input type="number" id="mic" min="0.25" max="4" step="0.01" value="1" required placeholder="mặc định 1">
+              </label>
+              <label>Mục tiêu AUC24 (mg·h/L)
+                <input type="number" id="auc" min="200" max="700" step="1" value="400" required placeholder="mặc định 400">
+              </label>
+            </div>
+            <button type="submit" class="btn primary full">Tạo phác đồ minh hoạ</button>
+          </form>
+        </div>
+        <div class="card result">
+          <h3>Kết quả minh hoạ</h3>
+          <div id="resultText" class="result-text">Chưa có dữ liệu.</div>
+          <div class="result-grid">
+            <div>
+              <div class="kpi-label">Liều đề xuất</div>
+              <div id="doseKpi" class="kpi-value">—</div>
+            </div>
+            <div>
+              <div class="kpi-label">Khoảng cách liều</div>
+              <div id="intervalKpi" class="kpi-value">—</div>
+            </div>
+            <div>
+              <div class="kpi-label">AUC24 ước tính</div>
+              <div id="aucKpi" class="kpi-value">—</div>
+            </div>
+          </div>
+          <p class="disclaimer">Sản phẩm đang trong giai đoạn R&D. Không sử dụng trong lâm sàng.</p>
+        </div>
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© 2026 VancoDose R&D</div>
+      <div class="footer-links">
+        <a href="#tinh-toan">Tính toán</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

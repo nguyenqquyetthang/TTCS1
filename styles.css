@@ -1,0 +1,256 @@
+:root {
+  --bg: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0ea5e9;
+  --primary-contrast: #ffffff;
+  --surface: #f8fafc;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --accent: #14b8a6;
+}
+
+body.dark {
+  --bg: #0b1220;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #22d3ee;
+  --primary-contrast: #0b1220;
+  --surface: #0f172a;
+  --card: #0b1220;
+  --border: #1f2a44;
+  --accent: #34d399;
+}
+
+* { box-sizing: border-box }
+html, body { height: 100% }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(1.2) blur(8px);
+  background: color-mix(in hsl, var(--bg) 75%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.logo {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.4px;
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.nav {
+  display: none;
+  gap: 16px;
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav a:hover { color: var(--text) }
+
+.btn {
+  border: 1px solid var(--border);
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.primary {
+  background: var(--primary);
+  color: var(--primary-contrast);
+  border-color: color-mix(in hsl, var(--primary) 60%, var(--border));
+}
+.btn.secondary {
+  background: var(--surface);
+}
+.btn.ghost {
+  background: transparent;
+}
+.btn.full { width: 100% }
+.btn.small { padding: 6px 10px; border-radius: 8px; font-weight: 600; font-size: 14px }
+.btn.secondary.active { outline: 2px solid color-mix(in hsl, var(--primary) 40%, transparent) }
+
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 30;
+  box-shadow: 0 10px 24px color-mix(in hsl, var(--text) 12%, transparent);
+  padding: 12px 16px;
+  border-radius: 999px;
+}
+
+.hero {
+  padding: 72px 0 32px;
+  background: radial-gradient(80% 80% at 50% -10%, color-mix(in hsl, var(--primary) 18%, transparent), transparent 60%), var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 40px);
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+.hero p {
+  font-size: 18px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap }
+
+.section { padding: 40px 0 }
+.section.alt { background: var(--surface) }
+.section h2 { margin: 0 0 12px; font-size: 24px }
+.section h3 { margin-top: 0; font-size: 18px }
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+.grid.two { grid-template-columns: 1fr }
+.grid.three { grid-template-columns: 1fr }
+@media (min-width: 800px) {
+  .nav { display: flex }
+  .grid.two { grid-template-columns: 1fr 1fr }
+  .grid.three { grid-template-columns: repeat(3, 1fr) }
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+}
+.card.highlight {
+  border-color: color-mix(in hsl, var(--primary) 40%, var(--border));
+  background: color-mix(in hsl, var(--primary) 6%, var(--card));
+}
+
+.checklist, .bullets { list-style: none; padding: 0; margin: 0 }
+.checklist li, .bullets li { padding: 6px 0; color: var(--muted) }
+.steps { margin: 0; padding-left: 18px }
+.steps li { padding: 4px 0 }
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+.form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+input, select {
+  appearance: none;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: color-mix(in hsl, var(--primary) 50%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in hsl, var(--primary) 15%, transparent);
+}
+
+.result { display: grid; gap: 12px }
+.result-text { color: var(--muted) }
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.result-grid > div {
+  padding: 16px;
+  border-right: 1px solid var(--border);
+}
+.result-grid > div:last-child { border-right: 0 }
+.kpi-label { font-size: 12px; color: var(--muted) }
+.kpi-value { font-size: 22px; font-weight: 700 }
+.disclaimer { font-size: 12px; color: var(--muted) }
+
+.toggle-group { display: inline-flex; gap: 8px; margin-bottom: 12px }
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+@media (min-width: 800px) {
+  .metrics-grid { grid-template-columns: repeat(3, 1fr) }
+}
+.metric-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--card);
+}
+.metric-label { font-size: 12px; color: var(--muted) }
+.metric-value { font-size: 20px; font-weight: 700 }
+.chart {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, color-mix(in hsl, var(--primary) 6%, var(--card)), var(--card));
+}
+#evalChart { width: 100%; height: 180px; display: block }
+.small-note { font-size: 12px; color: var(--muted); margin-top: 8px }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 16px 0 60px;
+  background: var(--surface);
+  color: var(--muted);
+}
+.site-footer .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  margin-left: 12px;
+}
